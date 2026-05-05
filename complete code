@@ -1,0 +1,140 @@
+
+# worked on by: Caleb
+# 
+
+# menu prices
+CHICKEN_PRICE = 5.25
+BEEF_PRICE = 6.25
+TOFU_PRICE = 5.75
+
+SMALL_BEVERAGE_PRICE = 1.00
+MEDIUM_BEVERAGE_PRICE = 1.75
+LARGE_BEVERAGE_PRICE = 2.25
+
+SMALL_FRIES_PRICE = 1.25
+MEDIUM_FRIES_PRICE = 1.75
+LARGE_FRIES_PRICE = 2.25
+
+KETCHUP_PACKET_PRICE = 0.25
+
+
+
+# worked on by: Adarsh
+
+
+def add_sandwich(order_list):
+    sandwich = input("Choose a sandwich (chicken, beef, tofu): ").lower()
+
+    if sandwich == "chicken":
+        order_list.append("sandwich: chicken - $5.25")
+        return CHICKEN_PRICE
+    elif sandwich == "beef":
+        order_list.append("sandwich: beef - $6.25")
+        return BEEF_PRICE
+    elif sandwich == "tofu":
+        order_list.append("sandwich: tofu - $5.75")
+        return TOFU_PRICE
+    else:
+        print("Sorry, that sandwich is not on the menu, PLEASE try again.")
+        return 0
+
+
+def add_beverage(order_list):
+    beverage = input("Choose a beverage size (small, medium, large): ").lower()
+
+    if beverage == "small":
+        order_list.append("beverage: small - $1.00")
+        return SMALL_BEVERAGE_PRICE
+    elif beverage == "medium":
+        order_list.append("beverage: medium - $1.75")
+        return MEDIUM_BEVERAGE_PRICE
+    elif beverage == "large":
+        order_list.append("beverage: large - $2.25")
+        return LARGE_BEVERAGE_PRICE
+    else:
+        print("Sorry, that beverage size is not on the menu.")
+        return 0
+
+
+
+
+# worked on by: Caleb
+
+def add_fries(order_list):
+    fries = input("Choose a fries size (small, medium, large): ").lower()
+
+    if fries == "small":
+        order_list.append("fries: small - $1.25")
+        return SMALL_FRIES_PRICE
+    elif fries == "medium":
+        order_list.append("fries: medium - $1.75")
+        return MEDIUM_FRIES_PRICE
+    elif fries == "large":
+        order_list.append("fries: large - $2.25")
+        return LARGE_FRIES_PRICE
+    else:
+        print("Sorry, that fries size is not on the menu.")
+        return 0
+
+
+def add_ketchup(order_list):
+    while True:
+        try:
+            ketchup = int(input("How many ketchup packets would you like? "))
+            if ketchup < 0:
+                print("Please enter 0 or a positive integer.")
+            else:
+                cost = ketchup * KETCHUP_PACKET_PRICE
+                order_list.append("ketchup packets: " + str(ketchup) + " - $" + format(cost, ".2f"))
+                return cost
+        except ValueError:
+            print("Invalid input. Please enter a whole number.")
+
+
+
+# worked on by: Adarsh
+
+
+def print_order(order_list, total_cost):
+    print("\n----- order summary -----")
+    for item in order_list:
+        print(item)
+    print("total cost: $" + format(total_cost, ".2f"))
+
+
+def main():
+    order = []
+    total_cost = 0
+
+    print("welcome to the combo menu")
+
+    while True:
+        print("\nwhat would you like to order?")
+        print("1 - sandwich")
+        print("2 - beverage")
+        print("3 - fries")
+        print("4 - ketchup packets")
+        print("5 - finish order")
+
+        choice = input("Enter 1, 2, 3, 4, or 5: ")
+
+        if choice == "1":
+            total_cost += add_sandwich(order)
+        elif choice == "2":
+            total_cost += add_beverage(order)
+        elif choice == "3":
+            total_cost += add_fries(order)
+        elif choice == "4":
+            total_cost += add_ketchup(order)
+        elif choice == "5":
+            break
+        else:
+            print("Invalid menu choice. Please try again.")
+
+    if len(order) == 0:
+        print("\nYou did not order anything.")
+    else:
+        print_order(order, total_cost)
+
+
+main()
